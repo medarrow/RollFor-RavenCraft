@@ -1,8 +1,50 @@
-# RollFor
-A World of Warcraft (1.12.1 and 2.5.2) addon that manages rolling for items.  
+# RollFor for RavenCraft
 
-## New in this fork
-### Latest (v4.8.2) Improvements & Bugfixes
+RollFor manages rolling for items: soft-res, main-spec, off-spec and transmog rolls, raid-rolls and master loot.
+This version is for the [RavenCraft](https://ravencraft.io/) 1.12.1 client and works with ClassicAPI.
+
+It's a fork of [prodigeomix/RollFor](https://github.com/prodigeomix/RollFor) 4.8.2, with a few fixes. Nearly all of
+the work here was done by the authors in the credits below.
+
+## Credits
+
+- [obszczymucha](https://github.com/obszczymucha) wrote the original addon:
+  [obszczymucha/roll-for-vanilla](https://github.com/obszczymucha/roll-for-vanilla)
+- [sica42](https://github.com/sica42) added the options window, winners list, quick award, roll popup for raiders and
+  more: [sica42/RollFor](https://github.com/sica42/RollFor)
+- [prodigeomix](https://github.com/prodigeomix) made the 4.8.2 version this is based on:
+  [prodigeomix/RollFor](https://github.com/prodigeomix/RollFor)
+- [Salahaja](https://github.com/Salahaja) worked out the ClassicAPI minimap button fix:
+  [Salahaja/RollFor](https://github.com/Salahaja/RollFor)
+
+## What's different here
+
+- **Auto master loot, auto group loot and the master loot warning** now recognize the bosses in Upper Karazhan and
+  Timbermaw Hold, and Ezzel Darkbrewer in Blackwing Lair. The Lower Karazhan bosses were listed under the wrong zone.
+  Sapphiron and Kel'Thuzad are also listed under The Upper Necropolis.
+- **Quick award to self** (Shift-click the "..." button) is on by default. If you aren't eligible for the item, it tells
+  you in chat instead of causing a Lua error.
+- **Auto-loot coins with SuperWoW** stays off when you turn it off. It used to turn back on at every login.
+- **Minimap button:** with ClassicAPI, one click opened and closed the window. Now it counts once. Right-click opens the
+  options, and locking the button takes effect right away.
+- `/rf options` opens the options window, like `/rfo`.
+
+The version is `4.8.2-RavenCraft`, so RollFor doesn't tell raiders on 4.8.2 that they need to update.
+
+## Install
+
+1. Click the green **Code** button, then **Download ZIP**.
+2. Delete the old `Interface\AddOns\RollFor` folder. Your settings are in the `WTF` folder and are kept.
+3. Extract the ZIP into `Interface\AddOns` and rename the folder from `RollFor-RavenCraft-main` to `RollFor`.
+
+The folder must be named `RollFor`, or the addon won't load.
+
+---
+
+The rest of this page is from the versions this one is based on.
+
+## Changes in earlier versions
+### v4.8.2 Improvements & Bugfixes
 * **Raidres SR+ Standard (v3.2) Full Support**:
   * Added full compatibility with the Raidres SR+ v3.2 specification.
   * Properly parses duplicate reservations for the same item by retaining the highest points (`math.max`), preventing point overwrites and desynchronization.

@@ -60,7 +60,7 @@ function M.new( db, event_bus )
     if not db.ms_roll_threshold then db.ms_roll_threshold = 100 end
     if not db.os_roll_threshold then db.os_roll_threshold = 99 end
     if not db.tmog_roll_threshold then db.tmog_roll_threshold = 98 end
-    if not db.superwow_auto_loot_coins then db.superwow_auto_loot_coins = true end
+    if db.superwow_auto_loot_coins == nil then db.superwow_auto_loot_coins = true end
     if db.tmog_rolling_enabled == nil then db.tmog_rolling_enabled = true end
     if db.auto_tmog == nil then db.auto_tmog = false end
     if db.show_ml_warning == nil then db.show_ml_warning = false end
@@ -74,6 +74,7 @@ function M.new( db, event_bus )
     if db.loot_frame_cursor == nil then db.loot_frame_cursor = false end
     if db.client_show_roll_popup == nil then db.client_show_roll_popup = "Off" end
     if db.client_auto_hide_popup == nil then db.client_auto_hide_popup = false end
+    if db.enable_quick_award_shift == nil then db.enable_quick_award_shift = true end
     if db.quick_award_ctrl == nil then db.quick_award_ctrl = "Disabled" end
     if not db.award_filter then
       db.award_filter = {
@@ -297,6 +298,7 @@ function M.new( db, event_bus )
 
     print_header( "RollFor Configuration Help" )
     m.print( string.format( "%s - show configuration", rfc() ) )
+    m.print( string.format( "%s - open the options window", blue( "/rf options" ) ) )
     m.print( string.format( "%s - toggle minimap icon", rfc( "minimap" ) ) )
     m.print( string.format( "%s - lock/unlock minimap icon", rfc( "minimap lock" ) ) )
     m.print( string.format( "%s - show default rolling time", rfc( "default-rolling-time" ) ) )

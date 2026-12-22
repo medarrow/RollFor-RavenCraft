@@ -145,6 +145,10 @@ function M.new( popup_builder, awarded_loot, version_broadcast, event_bus, confi
       this.changelog.content.parent = this.changelog
 
       local changelog = {
+        { ver = "RavenCraft", text = "Add Upper Karazhan, Timbermaw Hold and Ezzel Darkbrewer. Fix Lower Karazhan." },
+        { ver = "RavenCraft", text = "Fix quick award to self when you aren't eligible. It's now on by default." },
+        { ver = "RavenCraft", text = "Fix auto-loot coins turning itself back on at login." },
+        { ver = "RavenCraft", text = "Fix minimap button clicks with ClassicAPI. Right-click opens options." },
         { ver = "4.8.2", text = "Support Raidres SR+ v3.2 duplicate reservations with max points." },
         { ver = "4.8.2", text = "Fix Vanilla 1.12 loot window closure bug; defer group loot while looting/rolling." },
         { ver = "4.8.2", text = "Protect reserved Rare/Blue BoE items from Master Looter auto-looting." },

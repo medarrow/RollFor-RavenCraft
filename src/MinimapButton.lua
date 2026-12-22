@@ -55,10 +55,14 @@ function M.new( api, db, manage_softres_fn, winners_popup_fn, options_popup_fn, 
     local frame = api().CreateFrame( "Button", "RollForMinimapButton", api().Minimap )
     local was_dragging = false
 
-    function frame.OnClick( self )
+    function frame.OnClick( self, button )
       if m.vanilla then self = this end
+      -- Releasing a drag over the button is not a click.
+      if was_dragging then return end
 
-      if m.is_shift_key_down() then
+      if (m.vanilla and arg1 or button) == "RightButton" then
+        options_popup_fn()
+      elseif m.is_shift_key_down() then
         winners_popup_fn()
       elseif m.is_ctrl_key_down() then
         options_popup_fn()
@@ -80,7 +84,6 @@ function M.new( api, db, manage_softres_fn, winners_popup_fn, options_popup_fn, 
       if m.vanilla then self = this end
 
       self.icon:SetTexCoord( 0.05, 0.95, 0.05, 0.95 )
-      if m.vanilla and not was_dragging then self:OnClick() end
     end
 
     function frame.OnEnter( self )
@@ -111,7 +114,7 @@ function M.new( api, db, manage_softres_fn, winners_popup_fn, options_popup_fn, 
         api().GameTooltip:AddLine( string.format( "%s - %s", hl( "/rf config help" ), white( "show configuration help" ) ) )
         api().GameTooltip:AddLine( " " )
         api().GameTooltip:AddLine( "Click to manage softres." )
-        api().GameTooltip:AddLine( "Ctlr+Click for settings." )
+        api().GameTooltip:AddLine( "Right-click or Ctrl+Click for settings." )
         api().GameTooltip:AddLine( "Shift+Click for winner overview." )
 
         if icon_color == ColorType.Green then
@@ -227,7 +230,8 @@ function M.new( api, db, manage_softres_fn, winners_popup_fn, options_popup_fn, 
     frame:SetWidth( 31 )
     frame:SetHeight( 31 )
     frame:SetFrameLevel( 8 )
-    frame:RegisterForClicks( "anyUp" )
+    -- These are the 1.12 names. Clients with ClassicAPI also accept "anyUp", but plain 1.12 doesn't.
+    frame:RegisterForClicks( "LeftButtonUp", "RightButtonUp" )
     frame:RegisterForDrag( "LeftButton" )
     frame:SetHighlightTexture( "Interface\\Minimap\\UI-Minimap-ZoomButton-Highlight" )
 
@@ -310,6 +314,7 @@ function M.new( api, db, manage_softres_fn, winners_popup_fn, options_popup_fn, 
   end
 
   config.subscribe( "minimap_button_hidden", show )
+  config.subscribe( "minimap_button_locked", lock )
 
   return {
     toggle = toggle,

@@ -16,13 +16,38 @@ M.zones    = {
     "Erennius",
     "Solnius"
   },
-  [ "Tower of Karazhan" ] = {
+  [ "Lower Karazhan Halls" ] = {
     "Master Blacksmith Rolfen",
     "Brood Queen Araxxna",
     "Grizikil",
     "Clawlord Howlfang",
     "Lord Blackwald II",
     "Moroes"
+  },
+  [ "Tower of Karazhan" ] = {
+    "Keeper Gnarlmoon",
+    "Ley-Watcher Incantagos",
+    "Anomalus",
+    "Echo of Medivh",
+    "King",
+    "Sanv Tas'dal",
+    "Rupturan the Broken",
+    "Kruul",
+    "Mephistroth"
+  },
+  [ "Timbermaw Hold" ] = {
+    "Karrsh the Sentinel",
+    "Rotgrowl",
+    "Kodiak",
+    "Archdruid Kronn",
+    "Dreamform of Kronn",
+    "Loktanag the Vile",
+    "Ormanos the Cracked",
+    "Trioch the Devourer",
+    "Selenaxx Foulheart",
+    "Chieftain Partath",
+    "Ursol",
+    "Peroth'arn"
   },
   [ "Zul'Gurub" ] = {
     "High Priestess Jeklik",
@@ -72,6 +97,7 @@ M.zones    = {
     "Vaelastrasz the Corrupt",
     "Broodlord Lashlayer",
     "Firemaw",
+    "Ezzel Darkbrewer",
     "Ebonroc",
     "Flamegor",
     "Chromaggus",
@@ -131,6 +157,26 @@ M.zones    = {
     "Kel'Thuzad"
   }
 }
+
+-- The game reports some raids under more than one zone name, depending on the client version
+-- or on which part of the raid you are in. The names come from the client's AreaTable.
+---@param names string[]
+local function merge_zones( names )
+  local bosses = {}
+
+  for _, name in ipairs( names ) do
+    for _, boss in ipairs( M.zones[ name ] or {} ) do
+      table.insert( bosses, boss )
+    end
+  end
+
+  for _, name in ipairs( names ) do
+    M.zones[ name ] = bosses
+  end
+end
+
+merge_zones( { "Lower Karazhan Halls", "Tower of Karazhan", "The Rock of Desolation", "Karazhan" } )
+merge_zones( { "Naxxramas", "The Upper Necropolis" } )
 
 ---@type BossList
 m.BossList = M

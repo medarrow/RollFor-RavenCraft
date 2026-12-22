@@ -345,8 +345,16 @@ function M.new(
     table.insert( buttons,
       button( "AwardOther", function()
         if m.is_shift_key_down() and config.enable_quick_award_shift() then
-          ---@type ItemCandidate
-          local candidate = m.find( player_info.get_name(), candidates, "name" )
+          player_selection_frame.hide()
+
+          -- Look it up now, because the candidate list may have changed since the popup was displayed.
+          local slot = loot_list.get_slot( dropped_item.id )
+          local candidate = slot and ml_candidates.find( slot, player_info.get_name() )
+
+          if not candidate then
+            info( string.format( "You can't receive %s. The game doesn't list you as eligible for it.", dropped_item.link ), "red" )
+            return
+          end
 
           if config.disable_quick_award_confirm() and ( config.disable_quick_award_confirm_bop() or dropped_item.bind ~= "BindOnPickup" ) then
             award_confirmed( candidate, dropped_item )

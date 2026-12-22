@@ -487,6 +487,11 @@ end
 
 local function on_roll_command( roll_slash_command )
   return function( args )
+    if args == "options" then
+      M.options_popup.toggle()
+      return
+    end
+
     if M.rolling_logic.is_rolling() then
       M.chat.info( "Rolling is in progress." )
       return

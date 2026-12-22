@@ -63,7 +63,7 @@ function M.new( db, player_info, my_version )
     db.last_new_version_reminder_timestamp = m.lua.time()
     db.new_version = ver
     pp( string.format( "New version (%s) is available!", m.colors.highlight( string.format( "v%s", ver ) ) ) )
-    pp( "https://github.com/obszczymucha/roll-for-vanilla/releases/download/latest/RollFor.zip" )
+    pp( "https://github.com/medarrow/RollFor-RavenCraft" )
   end
 
   local function on_version( their_version )
