@@ -33,11 +33,12 @@ The version is `4.8.2-RavenCraft`, so RollFor doesn't tell raiders on 4.8.2 that
 
 ## Install
 
-1. Click the green **Code** button, then **Download ZIP**.
+1. Download `RollFor.zip` from the [latest release](https://github.com/medarrow/RollFor-RavenCraft/releases/latest).
 2. Delete the old `Interface\AddOns\RollFor` folder. Your settings are in the `WTF` folder and are kept.
-3. Extract the ZIP into `Interface\AddOns` and rename the folder from `RollFor-RavenCraft-main` to `RollFor`.
+3. Extract the ZIP into `Interface\AddOns`.
 
-The folder must be named `RollFor`, or the addon won't load.
+The folder must be named `RollFor`, or the addon won't load. The "Source code" downloads and the green **Code** button
+use a different folder name, so rename the folder if you use those.
 
 ---
 
