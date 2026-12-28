@@ -145,7 +145,7 @@ function M.new( popup_builder, awarded_loot, version_broadcast, event_bus, confi
       this.changelog.content.parent = this.changelog
 
       local changelog = {
-        { ver = "RavenCraft", text = "Add an \"Assign self\" button for master looters (Options, Looting)." },
+        { ver = "RavenCraft-b", text = "Add an \"Assign self\" button for master looters (Options, Looting)." },
         { ver = "RavenCraft", text = "Add Upper Karazhan, Timbermaw Hold and Ezzel Darkbrewer. Fix Lower Karazhan." },
         { ver = "RavenCraft", text = "Fix quick award to self when you aren't eligible. It's now on by default." },
         { ver = "RavenCraft", text = "Fix auto-loot coins turning itself back on at login." },

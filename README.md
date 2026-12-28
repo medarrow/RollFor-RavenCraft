@@ -31,7 +31,7 @@ the work here was done by the authors in the credits below.
   options, and locking the button takes effect right away.
 - `/rf options` opens the options window, like `/rfo`.
 
-The version is `4.8.2-RavenCraft`, so RollFor doesn't tell raiders on 4.8.2 that they need to update.
+The version is `4.8.2-RavenCraft-b`. Only the letter goes up with our updates, so RollFor doesn't tell raiders on 4.8.2 that they need to update.
 
 ## Install
 
