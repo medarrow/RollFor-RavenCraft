@@ -81,7 +81,7 @@ function M.new( loot_frame_skin, db, config )
         frame:SetPoint( "CENTER", 1, 0 )
         frame:SetTextColor( 0.125, 0.624, 0.976 )
 
-        local name = m.api.UnitName( "target" )
+        local name = m.loot_source()
 
         if not name then
           frame:SetText( "Loot" )

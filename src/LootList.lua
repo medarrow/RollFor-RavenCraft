@@ -71,11 +71,11 @@ function M.new( loot_facade, item_utils, tooltip_reader, boss_list, dummy_items_
 
         local is_boss_loot = false
         if m.api.UnitName then -- workaround to make tests work
-          local target_name = m.target_name()
-          if target_name and m.target_dead() then
+          local source_name, is_target = m.loot_source()
+          if source_name and (not is_target or m.target_dead()) then
             local zone_name = m.api.GetRealZoneText()
             local bosses = boss_list[ zone_name ] or {}
-            is_boss_loot = m.table_contains_value( bosses, target_name )
+            is_boss_loot = m.table_contains_value( bosses, source_name )
           end
         end
 

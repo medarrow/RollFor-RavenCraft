@@ -63,7 +63,7 @@ function M.new( event_frame, api )
 
   ---@return string?
   local function get_source_guid()
-    return m.UnitGUID( api, "target" )
+    return m.opened_body() or m.UnitGUID( api, "target" )
   end
 
   ---@param slot number

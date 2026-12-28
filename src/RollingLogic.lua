@@ -20,6 +20,7 @@ local RS = m.Types.RollingStrategy
 ---@field on_softres_rolls_available SoftresRollsAvailableCallback
 ---@field on_rolling_finished RollingFinishedCallback
 ---@field is_rolling fun(): boolean
+---@field is_roll_in_progress fun(): boolean
 ---@field on_roll fun( player: Player, roll_value: number, min: number, max: number )
 ---@field show_sorted_rolls fun( limit: number? )
 
@@ -32,6 +33,7 @@ local RS = m.Types.RollingStrategy
 function M.new( chat, ace_timer, roll_controller, strategy_factory, master_loot_candidates, winner_tracker, config )
   ---@type RollingStrategy | nil
   local m_rolling_strategy
+  local m_tie_roll_pending = false
 
   ---@param rollers RollingPlayer[]
   local function on_softres_rolls_available( rollers )
@@ -70,6 +72,11 @@ function M.new( chat, ace_timer, roll_controller, strategy_factory, master_loot_
 
   local function is_rolling()
     return m_rolling_strategy and m_rolling_strategy.is_rolling() or false
+  end
+
+  -- Unlike is_rolling(), this also covers the pause between a tie and its re-roll.
+  local function is_roll_in_progress()
+    return m_tie_roll_pending or is_rolling()
   end
 
   ---param winning_rolls Roll[]
@@ -152,8 +159,10 @@ function M.new( chat, ace_timer, roll_controller, strategy_factory, master_loot_
     local strategy = strategy_factory.tie_roll( players, item, count, on_rolling_finished, roll_type, facade )
     if not strategy then return end
 
+    m_tie_roll_pending = true
     ace_timer.ScheduleTimer( M,
       function()
+        m_tie_roll_pending = false
         roll_controller.tie_start()
         m_rolling_strategy = nil
         roll( strategy )
@@ -295,6 +304,7 @@ function M.new( chat, ace_timer, roll_controller, strategy_factory, master_loot_
     on_rolling_finished = on_rolling_finished,
     on_softres_rolls_available = on_softres_rolls_available,
     is_rolling = is_rolling,
+    is_roll_in_progress = is_roll_in_progress,
     on_roll = on_roll,
     show_sorted_rolls = show_sorted_rolls
   }

@@ -227,6 +227,29 @@ function M.target_dead()
   return M.api.UnitIsDead( "target" )
 end
 
+-- AutoAreaLoot can open a body without targeting it. While that window is open, its GetOpenedBody() says which body it is.
+---@return string? guid nil when the window was opened in any other way
+---@return string? name
+function M.opened_body()
+  local area_loot = _G[ "AutoAreaLootAPI" ]
+  if type( area_loot ) ~= "table" or type( area_loot.GetOpenedBody ) ~= "function" then return end
+
+  local guid, name = area_loot.GetOpenedBody()
+  if not guid then return end
+  if not name and M.UnitGUID( M.api, "target" ) == guid then name = M.target_name() end
+
+  return guid, name
+end
+
+---@return string? name what the open loot window belongs to, as far as we can tell
+---@return boolean is_target false when it's a body that AutoAreaLoot opened
+function M.loot_source()
+  local guid, name = M.opened_body()
+  if guid then return name, false end
+
+  return M.target_name(), true
+end
+
 function M.decolorize( input )
   return input and string.gsub( input, "|c%x%x%x%x%x%x%x%x([^|]+)|r", "%1" )
 end

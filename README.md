@@ -27,13 +27,14 @@ the work here was done by the authors in the credits below.
 - **Quick award to self** (Shift-click the "..." button) is gone, because "Assign self" replaces it. If you aren't eligible
   for an item, "Assign self" tells you in chat.
 - **Drop announcements** work for every mob, also when several have the same name.
+- **Bodies that AutoAreaLoot opens** (1.5.0 or newer) are announced under their own name, whatever you are targeting.
 - **AutoAreaLoot's "money only" option** also applies to RollFor's auto-loot, so it takes only coins.
 - **Auto-loot coins with SuperWoW** stays off when you turn it off. It used to turn back on at every login.
 - **Minimap button:** with ClassicAPI, one click opened and closed the window. Now it counts once. Right-click opens the
   options, and locking the button takes effect right away.
 - `/rf options` opens the options window, like `/rfo`.
 
-The version is `4.8.2-RavenCraft-e`. Only the letter goes up with our updates, so RollFor doesn't tell raiders on 4.8.2 that they need to update.
+The version is `4.8.2-RavenCraft-f`. Only the letter goes up with our updates, so RollFor doesn't tell raiders on 4.8.2 that they need to update.
 
 ## Install
 

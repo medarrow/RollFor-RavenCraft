@@ -52,8 +52,7 @@ function M.new( loot_list, config, boss_list, player_info, rolling_logic )
   end
 
   local function on_loot_opened()
-    local target_name = m.target_name()
-    m_is_boss = is_a_boss( target_name )
+    m_is_boss = is_a_boss( (m.loot_source()) )
 
     -- Fallback: If player had corpse untargeted when opening, check if items are flagged boss loot
     if not m_is_boss then

@@ -327,8 +327,9 @@ function M.new( loot_list, chat, dropped_loot, softres, winner_tracker, player_i
     announcing = true
     local item_count = getn( items )
 
-    local target = m.api.UnitName( "target" )
-    local target_msg = target and not m.api.UnitIsFriend( "player", "target" ) and string.format( "%s dropped ", target ) or ""
+    local source, is_target = m.loot_source()
+    local friendly = is_target and m.api.UnitIsFriend( "player", "target" )
+    local target_msg = source and not friendly and string.format( "%s dropped ", source ) or ""
 
     if item_count > 0 then
       chat.announce(

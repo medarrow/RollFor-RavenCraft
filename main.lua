@@ -387,6 +387,11 @@ local function create_components()
     M.config
   )
 
+  -- For other addons. AutoAreaLoot waits with opening the next body while this is true.
+  _G[ "RollForAPI" ] = {
+    IsRolling = function() return M.rolling_logic.is_roll_in_progress() end
+  }
+
   -- TODO: Add type.
   M.auto_group_loot = m.AutoGroupLoot.new(
     M.loot_list,
