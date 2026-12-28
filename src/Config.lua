@@ -42,6 +42,7 @@ function M.new( db, event_bus )
     [ "classic_look" ] = { cmd = "classic-look", display = "Classic look", help = "toggle classic look", requires_reload = true },
     [ "client_auto_hide_popup" ] = { cmd = "auto-hide", display = "Hide popup when rolling is complete", help = "toggle hiding of roll popup", client = true },
     [ "client_auto_roll_sr" ] = { cmd = "auto-roll-sr", display = "Auto roll on SR items", help = "automatically roll on SR items", client = true },
+    [ "show_award_self_button" ] = { cmd = "award-self-button", display = "Assign self button", help = "toggle the Assign self button" },
     [ "enable_quick_award_shift" ] = { cmd = "enable-quick-award-shift", display = "Enable Shift-click on award other button", help = "Enable Shift-click on award other button award to self" },
     [ "enable_quick_award_ctrl" ] = { cmd = "enable-quick-award-ctrl", display = "Enable Ctrl-click on award other button", help = "Enable Ctrl-click on award others button to award pre-selected player" },
     [ "disable_quick_award_confirm" ] = { cmd = "disable-quick-award-confirm", display = "Disable confirmation on quick award", help = "disable confirmation on quick award (shift/ctrl click)" },
@@ -74,6 +75,8 @@ function M.new( db, event_bus )
     if db.loot_frame_cursor == nil then db.loot_frame_cursor = false end
     if db.client_show_roll_popup == nil then db.client_show_roll_popup = "Off" end
     if db.client_auto_hide_popup == nil then db.client_auto_hide_popup = false end
+    if db.show_award_self_button == nil then db.show_award_self_button = true end
+    if db.award_self_skip_confirm == nil then db.award_self_skip_confirm = false end
     if db.enable_quick_award_shift == nil then db.enable_quick_award_shift = true end
     if db.quick_award_ctrl == nil then db.quick_award_ctrl = "Disabled" end
     if not db.award_filter then
@@ -515,6 +518,8 @@ function M.new( db, event_bus )
     award_filter = get( "award_filter" ),
     keep_award_data = get( "keep_award_data" ),
     quick_award_ctrl = get( "quick_award_ctrl" ),
+    -- This isn't a toggle, so it can only be turned on in the options window, which asks first.
+    award_self_skip_confirm = get( "award_self_skip_confirm" ),
     notify_subscribers = notify_subscribers
   }
 

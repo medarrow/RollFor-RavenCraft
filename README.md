@@ -22,6 +22,8 @@ the work here was done by the authors in the credits below.
 - **Auto master loot, auto group loot and the master loot warning** now recognize the bosses in Upper Karazhan and
   Timbermaw Hold, and Ezzel Darkbrewer in Blackwing Lair. The Lower Karazhan bosses were listed under the wrong zone.
   Sapphiron and Kel'Thuzad are also listed under The Upper Necropolis.
+- **"Assign self" button:** master looters get a button that assigns the item to themselves. It asks first. In the options,
+  under Looting, you can hide it or let it skip the question, even for Bind on Pickup items.
 - **Quick award to self** (Shift-click the "..." button) is on by default. If you aren't eligible for the item, it tells
   you in chat instead of causing a Lua error.
 - **Auto-loot coins with SuperWoW** stays off when you turn it off. It used to turn back on at every login.

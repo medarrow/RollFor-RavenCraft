@@ -145,6 +145,7 @@ function M.new( popup_builder, awarded_loot, version_broadcast, event_bus, confi
       this.changelog.content.parent = this.changelog
 
       local changelog = {
+        { ver = "RavenCraft", text = "Add an \"Assign self\" button for master looters (Options, Looting)." },
         { ver = "RavenCraft", text = "Add Upper Karazhan, Timbermaw Hold and Ezzel Darkbrewer. Fix Lower Karazhan." },
         { ver = "RavenCraft", text = "Fix quick award to self when you aren't eligible. It's now on by default." },
         { ver = "RavenCraft", text = "Fix auto-loot coins turning itself back on at login." },
@@ -238,6 +239,39 @@ function M.new( popup_builder, awarded_loot, version_broadcast, event_bus, confi
       e.create_config( "Auto-loot coins with SuperWow", "superwow_auto_loot_coins", "checkbox", "Automatically loot coins (requires SuperWow mod)." )
       e.create_config( "Auto-loot messages", "auto_loot_messages", "checkbox", "Display auto-looted items in your private chat." )
       e.create_config( "Announce auto-looted items", "auto_loot_announce", "checkbox", "Announce auto-looted items above loot quality threshold to party/raid." )
+
+      e.create_config( "Assign self", nil, "header" )
+      this.show_award_self_button = e.create_config( "Show \"Assign self\" button", "show_award_self_button", "checkbox",
+        "Show a button that assigns the item to you when you're the master looter.", function( value )
+          local skip = this:GetParent():GetParent().award_self_skip_confirm.input
+          if value then skip.enable() else skip.disable() end
+        end )
+      this.award_self_skip_confirm = e.create_config( "Assign self without asking, even BoP (|cffff0000CAUTION!|r)", "award_self_skip_confirm", "checkbox",
+        "The \"Assign self\" button gives you the item right away, without a confirmation popup.", function( value )
+          if not value then
+            confirm_popup.hide()
+            return
+          end
+
+          -- Leave it off until the answer is yes.
+          local checkbox = this
+          config_db.award_self_skip_confirm = false
+          checkbox:SetChecked( nil )
+
+          confirm_popup.show( {
+            "\"Assign self\" will give you items right away,",
+            "including Bind on Pickup items.",
+            "A misclick can't be undone. Are you sure?"
+          }, function( yes )
+            if not yes then return end
+            config_db.award_self_skip_confirm = true
+            checkbox:SetChecked( 1 )
+          end )
+        end )
+
+      if not this.show_award_self_button.input:GetChecked() then
+        this.award_self_skip_confirm.input.disable()
+      end
 
       e.create_config( "Quick award", nil, "header" )
       this.enable_quick_award_shift = e.create_config( "Enable quick award to self", "enable_quick_award_shift", "checkbox",

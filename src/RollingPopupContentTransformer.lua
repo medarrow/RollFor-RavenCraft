@@ -22,6 +22,7 @@ end
 
 M.button_definitions = {
   [ "AwardOther" ] = button_definition( "...", 40 ),
+  [ "AwardSelf" ] = button_definition( "Assign self", 100 ),
   [ "AwardWinner" ] = button_definition( "Award", 75 ),
   [ "Cancel" ] = button_definition( "Cancel", 80 ),
   [ "Close" ] = button_definition( "Close", 70 ),
@@ -41,6 +42,7 @@ local top_padding = 11
 ---| "Roll"
 ---| "AwardWinner"
 ---| "AwardOther"
+---| "AwardSelf"
 ---| "RaidRoll"
 ---| "InstaRaidRoll"
 ---| "RaidRollAgain"

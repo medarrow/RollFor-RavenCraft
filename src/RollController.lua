@@ -333,6 +333,34 @@ function M.new(
     return false
   end
 
+  ---@param item MasterLootDistributableItem
+  ---@return boolean
+  local function skips_quick_award_confirmation( item )
+    return config.disable_quick_award_confirm() and (config.disable_quick_award_confirm_bop() or item.bind ~= "BindOnPickup") and true or false
+  end
+
+  ---@param item MasterLootDistributableItem
+  ---@param strategy_type RollingStrategyType
+  ---@param skip_confirmation boolean
+  local function award_to_self( item, strategy_type, skip_confirmation )
+    player_selection_frame.hide()
+
+    -- Look it up now, because the candidate list may have changed since the popup was displayed.
+    local slot = loot_list.get_slot( item.id )
+    local candidate = slot and ml_candidates.find( slot, player_info.get_name() )
+
+    if not candidate then
+      info( string.format( "You can't receive %s. The game doesn't list you as eligible for it.", item.link ), "red" )
+      return
+    end
+
+    if skip_confirmation then
+      award_confirmed( candidate, item )
+    else
+      show_master_loot_confirmation( candidate, item, strategy_type )
+    end
+  end
+
   ---@param dropped_item MasterLootDistributableItem?
   ---@param buttons RollingPopupButtonWithCallback[]
   ---@param candidates ItemCandidate[]
@@ -342,25 +370,16 @@ function M.new(
     M.debug.add( "add_award_other_button" )
     if not dropped_item then return end
 
+    if config.show_award_self_button() then
+      table.insert( buttons, button( "AwardSelf", function()
+        award_to_self( dropped_item, strategy_type, config.award_self_skip_confirm() or skips_quick_award_confirmation( dropped_item ) )
+      end, should_display_callback ) )
+    end
+
     table.insert( buttons,
       button( "AwardOther", function()
         if m.is_shift_key_down() and config.enable_quick_award_shift() then
-          player_selection_frame.hide()
-
-          -- Look it up now, because the candidate list may have changed since the popup was displayed.
-          local slot = loot_list.get_slot( dropped_item.id )
-          local candidate = slot and ml_candidates.find( slot, player_info.get_name() )
-
-          if not candidate then
-            info( string.format( "You can't receive %s. The game doesn't list you as eligible for it.", dropped_item.link ), "red" )
-            return
-          end
-
-          if config.disable_quick_award_confirm() and ( config.disable_quick_award_confirm_bop() or dropped_item.bind ~= "BindOnPickup" ) then
-            award_confirmed( candidate, dropped_item )
-          else
-            show_master_loot_confirmation( candidate, dropped_item, strategy_type )
-          end
+          award_to_self( dropped_item, strategy_type, skips_quick_award_confirmation( dropped_item ) )
           return
         end
 
@@ -369,7 +388,7 @@ function M.new(
           local candidate = m.find( config.quick_award_ctrl(), candidates, "name" )
 
           if candidate and candidate.online then
-            if config.disable_quick_award_confirm() and ( config.disable_quick_award_confirm_bop() or dropped_item.bind ~= "BindOnPickup" ) then
+            if skips_quick_award_confirmation( dropped_item ) then
               award_confirmed( candidate, dropped_item )
             else
               show_master_loot_confirmation( candidate, dropped_item, strategy_type )
