@@ -23,7 +23,7 @@ the work here was done by the authors in the credits below.
   Timbermaw Hold, and Ezzel Darkbrewer in Blackwing Lair. The Lower Karazhan bosses were listed under the wrong zone.
   Sapphiron and Kel'Thuzad are also listed under The Upper Necropolis.
 - **"Assign self" button:** master looters get a button that assigns the item to themselves. It asks first. In the options,
-  under Looting, you can hide it or let it skip the question, even for Bind on Pickup items.
+  under Looting, you can hide it, or let Shift-click skip the question, even for Bind on Pickup items.
 - **Quick award to self** (Shift-click the "..." button) is on by default. If you aren't eligible for the item, it tells
   you in chat instead of causing a Lua error.
 - **Auto-loot coins with SuperWoW** stays off when you turn it off. It used to turn back on at every login.
@@ -31,7 +31,7 @@ the work here was done by the authors in the credits below.
   options, and locking the button takes effect right away.
 - `/rf options` opens the options window, like `/rfo`.
 
-The version is `4.8.2-RavenCraft-b`. Only the letter goes up with our updates, so RollFor doesn't tell raiders on 4.8.2 that they need to update.
+The version is `4.8.2-RavenCraft-c`. Only the letter goes up with our updates, so RollFor doesn't tell raiders on 4.8.2 that they need to update.
 
 ## Install
 

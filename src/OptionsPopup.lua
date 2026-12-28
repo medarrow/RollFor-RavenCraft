@@ -103,17 +103,11 @@ function M.new( popup_builder, awarded_loot, version_broadcast, event_bus, confi
       this.title:SetJustifyH( "CENTER" )
       this.title:SetText( blue( "RollFor" ) )
 
-      this.versionc = this:CreateFontString( "Status", "LOW", "GameFontWhite" )
-      this.versionc:SetPoint( "TOPLEFT", 140, -50 )
-      this.versionc:SetWidth( 100 )
-      this.versionc:SetJustifyH( "LEFT" )
-      this.versionc:SetText( "Version:" )
-
       this.version = this:CreateFontString( "Status", "LOW", "GameFontWhite" )
-      this.version:SetPoint( "TOPRIGHT", 240, -50 )
-      this.version:SetWidth( 100 )
-      this.version:SetJustifyH( "RIGHT" )
-      this.version:SetText( m.get_addon_version().str )
+      this.version:SetPoint( "TOPLEFT", 0, -50 )
+      this.version:SetPoint( "RIGHT", this.parent, "RIGHT", 0, 0 )
+      this.version:SetJustifyH( "CENTER" )
+      this.version:SetText( string.format( "Version: %s", m.get_addon_version().str ) )
 
       local new_version = version_broadcast.new_version_available()
       if new_version and m.is_new_version( m.get_addon_version().str, new_version ) then
@@ -145,6 +139,7 @@ function M.new( popup_builder, awarded_loot, version_broadcast, event_bus, confi
       this.changelog.content.parent = this.changelog
 
       local changelog = {
+        { ver = "RavenCraft-c", text = "Shift-click \"Assign self\" to skip the popup, if you turn that on in the options." },
         { ver = "RavenCraft-b", text = "Add an \"Assign self\" button for master looters (Options, Looting)." },
         { ver = "RavenCraft", text = "Add Upper Karazhan, Timbermaw Hold and Ezzel Darkbrewer. Fix Lower Karazhan." },
         { ver = "RavenCraft", text = "Fix quick award to self when you aren't eligible. It's now on by default." },
@@ -183,21 +178,28 @@ function M.new( popup_builder, awarded_loot, version_broadcast, event_bus, confi
         { ver = "4.6.8", text = "Track raid trades so correct winner is displayed in winners window" }
       }
 
-      local last_ver
-      for i, entry in ipairs( changelog ) do
+      local last_ver, last_text
+      for _, entry in ipairs( changelog ) do
+        -- Each entry goes below the previous one, because long entries take more than one line.
+        local text = this.changelog.content:CreateFontString( "Status", "LOW", "GameFontWhite" )
+        text:SetJustifyH( "LEFT" )
+        text:SetWidth( 268 )
+        if last_text then
+          text:SetPoint( "TOPLEFT", last_text, "BOTTOMLEFT", 0, -2 )
+        else
+          text:SetPoint( "TOPLEFT", this.changelog.content, "TOPLEFT", 82, 0 )
+        end
+        text:SetText( entry.text )
+
         if last_ver ~= entry.ver then
           local ver = this.changelog.content:CreateFontString( "Status", "LOW", "GameFontWhite" )
           ver:SetJustifyH( "LEFT" )
-          ver:SetPoint( "TOPLEFT", this.changelog.content, "TOPLEFT", 0, -(i - 1) * 14 )
+          ver:SetPoint( "TOPLEFT", text, "TOPLEFT", -82, 0 )
           ver:SetText( entry.ver )
         end
 
-        local text = this.changelog.content:CreateFontString( "Status", "LOW", "GameFontWhite" )
-        text:SetJustifyH( "LEFT" )
-        text:SetPoint( "TOPLEFT", this.changelog.content, "TOPLEFT", 30, -(i - 1) * 14 )
-        text:SetPoint( "RIGHT", this.changelog.content, "LEFT", 350, 0 )
-        text:SetText( entry.text )
         last_ver = entry.ver
+        last_text = text
       end
     end )
 
@@ -246,8 +248,8 @@ function M.new( popup_builder, awarded_loot, version_broadcast, event_bus, confi
           local skip = this:GetParent():GetParent().award_self_skip_confirm.input
           if value then skip.enable() else skip.disable() end
         end )
-      this.award_self_skip_confirm = e.create_config( "Assign self without asking, even BoP (|cffff0000CAUTION!|r)", "award_self_skip_confirm", "checkbox",
-        "The \"Assign self\" button gives you the item right away, without a confirmation popup.", function( value )
+      this.award_self_skip_confirm = e.create_config( "Shift-click skips the popup, even BoP (|cffff0000CAUTION!|r)", "award_self_skip_confirm", "checkbox",
+        "Shift-click \"Assign self\" to get the item right away. A normal click still asks.", function( value )
           if not value then
             confirm_popup.hide()
             return
@@ -259,7 +261,7 @@ function M.new( popup_builder, awarded_loot, version_broadcast, event_bus, confi
           checkbox:SetChecked( nil )
 
           confirm_popup.show( {
-            "\"Assign self\" will give you items right away,",
+            "Shift-clicking \"Assign self\" will give you items right away,",
             "including Bind on Pickup items.",
             "A misclick can't be undone. Are you sure?"
           }, function( yes )

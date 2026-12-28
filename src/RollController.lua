@@ -372,7 +372,7 @@ function M.new(
 
     if config.show_award_self_button() then
       table.insert( buttons, button( "AwardSelf", function()
-        award_to_self( dropped_item, strategy_type, config.award_self_skip_confirm() or skips_quick_award_confirmation( dropped_item ) )
+        award_to_self( dropped_item, strategy_type, m.is_shift_key_down() and config.award_self_skip_confirm() )
       end, should_display_callback ) )
     end
 
