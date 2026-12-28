@@ -67,7 +67,13 @@ function M.new( loot_list, api, db, config, player_info, softres )
     end
   end
 
-  local function is_auto_looted( item )
+  -- AutoAreaLoot's "Master loot: auto-loot money only" option. Its table is nil when that addon isn't loaded.
+  local function is_money_only()
+    local settings = _G[ "AutoAreaLootDB" ]
+    return type( settings ) == "table" and settings.masterLootGuardAll and true or false
+  end
+
+  local function can_be_auto_looted( item )
     if not config.auto_loot() then
       return false
     end
@@ -96,7 +102,12 @@ function M.new( loot_list, api, db, config, player_info, softres )
     return false
   end
 
-  local function on_auto_loot()
+  local function is_auto_looted( item )
+    return not is_money_only() and can_be_auto_looted( item )
+  end
+
+  ---@param should_loot fun( item: DroppedItem ): boolean
+  local function on_auto_loot( should_loot )
     if not player_info.is_master_looter() or not config.auto_loot() then
       return
     end
@@ -119,7 +130,7 @@ function M.new( loot_list, api, db, config, player_info, softres )
       end
 
       if item.id and slot then
-        if is_auto_looted( item ) then
+        if should_loot( item ) then
           local index = find_my_candidate_index( slot )
 
           if index then
@@ -140,7 +151,8 @@ function M.new( loot_list, api, db, config, player_info, softres )
     frame:SetHeight( 23 )
     frame:SetText( "Auto Loot" )
     frame:SetPoint( "TOPRIGHT", api().LootFrame, "TOPRIGHT", -75, -44 )
-    frame:SetScript( "OnClick", on_auto_loot )
+    -- A click is deliberate, so it also works with "money only".
+    frame:SetScript( "OnClick", function() on_auto_loot( can_be_auto_looted ) end )
     frame:Show()
   end
 
@@ -158,7 +170,7 @@ function M.new( loot_list, api, db, config, player_info, softres )
       end
     end
 
-    if not m.is_shift_key_down() then on_auto_loot() end
+    if not m.is_shift_key_down() then on_auto_loot( is_auto_looted ) end
   end
 
   local function show_usage()

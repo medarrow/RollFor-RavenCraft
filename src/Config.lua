@@ -43,9 +43,8 @@ function M.new( db, event_bus )
     [ "client_auto_hide_popup" ] = { cmd = "auto-hide", display = "Hide popup when rolling is complete", help = "toggle hiding of roll popup", client = true },
     [ "client_auto_roll_sr" ] = { cmd = "auto-roll-sr", display = "Auto roll on SR items", help = "automatically roll on SR items", client = true },
     [ "show_award_self_button" ] = { cmd = "award-self-button", display = "Assign self button", help = "toggle the Assign self button" },
-    [ "enable_quick_award_shift" ] = { cmd = "enable-quick-award-shift", display = "Enable Shift-click on award other button", help = "Enable Shift-click on award other button award to self" },
     [ "enable_quick_award_ctrl" ] = { cmd = "enable-quick-award-ctrl", display = "Enable Ctrl-click on award other button", help = "Enable Ctrl-click on award others button to award pre-selected player" },
-    [ "disable_quick_award_confirm" ] = { cmd = "disable-quick-award-confirm", display = "Disable confirmation on quick award", help = "disable confirmation on quick award (shift/ctrl click)" },
+    [ "disable_quick_award_confirm" ] = { cmd = "disable-quick-award-confirm", display = "Disable confirmation on quick award", help = "disable confirmation on quick award (ctrl click)" },
     [ "disable_quick_award_confirm_bop" ] = { cmd = "disable-quick-award-confirm-bop", display = "Allow BOP items to be quick awarded without confirmation", help = "allow BOP items to be quick looted without confirmation popup" },
   }
 
@@ -77,7 +76,6 @@ function M.new( db, event_bus )
     if db.client_auto_hide_popup == nil then db.client_auto_hide_popup = false end
     if db.show_award_self_button == nil then db.show_award_self_button = true end
     if db.award_self_skip_confirm == nil then db.award_self_skip_confirm = false end
-    if db.enable_quick_award_shift == nil then db.enable_quick_award_shift = true end
     if db.quick_award_ctrl == nil then db.quick_award_ctrl = "Disabled" end
     if not db.award_filter then
       db.award_filter = {

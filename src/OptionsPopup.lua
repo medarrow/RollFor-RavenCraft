@@ -139,6 +139,8 @@ function M.new( popup_builder, awarded_loot, version_broadcast, event_bus, confi
       this.changelog.content.parent = this.changelog
 
       local changelog = {
+        { ver = "RavenCraft-d", text = "Auto-loot takes only coins when AutoAreaLoot is set to \"money only\"." },
+        { ver = "RavenCraft-d", text = "Remove quick award to self from the \"...\" button. Use \"Assign self\" instead." },
         { ver = "RavenCraft-c", text = "Shift-click \"Assign self\" to skip the popup, if you turn that on in the options." },
         { ver = "RavenCraft-b", text = "Add an \"Assign self\" button for master looters (Options, Looting)." },
         { ver = "RavenCraft", text = "Add Upper Karazhan, Timbermaw Hold and Ezzel Darkbrewer. Fix Lower Karazhan." },
@@ -237,7 +239,7 @@ function M.new( popup_builder, awarded_loot, version_broadcast, event_bus, confi
     e.create_gui_entry( "Looting", frames, function()
       e.create_config( "Loot settings", nil, "header" )
       e.create_config( "Master loot frame rows", "master_loot_frame_rows", "number|min=5|max=20", "Value must be between 5 and 20 rows.", notify )
-      e.create_config( "Auto-loot", "auto_loot", "checkbox", "Auto-loot items below loot thresold. BoP items will not be auto looted." )
+      e.create_config( "Auto-loot", "auto_loot", "checkbox", "Auto-loot items below loot threshold. BoP items will not be auto looted. Paused while AutoAreaLoot is set to \"money only\"." )
       e.create_config( "Auto-loot coins with SuperWow", "superwow_auto_loot_coins", "checkbox", "Automatically loot coins (requires SuperWow mod)." )
       e.create_config( "Auto-loot messages", "auto_loot_messages", "checkbox", "Display auto-looted items in your private chat." )
       e.create_config( "Announce auto-looted items", "auto_loot_announce", "checkbox", "Announce auto-looted items above loot quality threshold to party/raid." )
@@ -276,22 +278,6 @@ function M.new( popup_builder, awarded_loot, version_broadcast, event_bus, confi
       end
 
       e.create_config( "Quick award", nil, "header" )
-      this.enable_quick_award_shift = e.create_config( "Enable quick award to self", "enable_quick_award_shift", "checkbox",
-        "Enable quick award to self when shift-clicking on \"...\" button.",
-        function( value )
-          if value or config_db[ "enable_quick_award_ctrl" ] then
-            this:GetParent():GetParent().disable_quick_award_confirm.input.enable()
-            if config_db[ "disable_quick_award_confirm" ] then
-              this:GetParent():GetParent().disable_quick_award_confirm_bop.input.enable()
-            end
-          else
-            this:GetParent():GetParent().disable_quick_award_confirm.input.disable()
-            if not config_db[ "disable_quick_award_confirm" ] or not config_db[ "enable_quick_award_ctrl" ] then
-              this:GetParent():GetParent().disable_quick_award_confirm_bop.input.disable()
-            end
-          end
-        end )
-
       this.enable_quick_award_ctrl = e.create_config( "Enable quick award to selected player", "enable_quick_award_ctrl", "checkbox",
         "Enable quick award to selected player when ctrl-clicking on \"...\" button.", function( value )
           if value then
@@ -302,12 +288,8 @@ function M.new( popup_builder, awarded_loot, version_broadcast, event_bus, confi
             end
           else
             this:GetParent():GetParent().quick_award_ctrl.input.disable()
-            if not config_db[ "enable_quick_award_shift" ] then
-              this:GetParent():GetParent().disable_quick_award_confirm.input.disable()
-            end
-            if not config_db[ "disable_quick_award_confirm" ] or not config_db[ "enable_quick_award_shift" ] then
-              this:GetParent():GetParent().disable_quick_award_confirm_bop.input.disable()
-            end
+            this:GetParent():GetParent().disable_quick_award_confirm.input.disable()
+            this:GetParent():GetParent().disable_quick_award_confirm_bop.input.disable()
           end
         end )
 
@@ -323,7 +305,7 @@ function M.new( popup_builder, awarded_loot, version_broadcast, event_bus, confi
         end )
 
       this.disable_quick_award_confirm = e.create_config( "Disable confirmation popup on quick award", "disable_quick_award_confirm", "checkbox",
-        "Disable confirmation popup when using ctrl/shift click to quick assign loot", function( value )
+        "Disable confirmation popup when using ctrl click to quick assign loot", function( value )
           if value then
             this:GetParent():GetParent().disable_quick_award_confirm_bop.input.enable()
           else
@@ -339,9 +321,6 @@ function M.new( popup_builder, awarded_loot, version_broadcast, event_bus, confi
 
       if not this.enable_quick_award_ctrl.input:GetChecked() then
         this.quick_award_ctrl.input.disable()
-      end
-
-      if not this.enable_quick_award_ctrl.input:GetChecked() and not this.enable_quick_award_shift.input:GetChecked() then
         this.disable_quick_award_confirm.input.disable()
         this.disable_quick_award_confirm_bop.input.disable()
       end

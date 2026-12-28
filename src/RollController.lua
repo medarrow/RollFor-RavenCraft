@@ -334,12 +334,6 @@ function M.new(
   end
 
   ---@param item MasterLootDistributableItem
-  ---@return boolean
-  local function skips_quick_award_confirmation( item )
-    return config.disable_quick_award_confirm() and (config.disable_quick_award_confirm_bop() or item.bind ~= "BindOnPickup") and true or false
-  end
-
-  ---@param item MasterLootDistributableItem
   ---@param strategy_type RollingStrategyType
   ---@param skip_confirmation boolean
   local function award_to_self( item, strategy_type, skip_confirmation )
@@ -378,17 +372,12 @@ function M.new(
 
     table.insert( buttons,
       button( "AwardOther", function()
-        if m.is_shift_key_down() and config.enable_quick_award_shift() then
-          award_to_self( dropped_item, strategy_type, skips_quick_award_confirmation( dropped_item ) )
-          return
-        end
-
         if m.is_ctrl_key_down() and config.enable_quick_award_ctrl() then
           ---@type ItemCandidate
           local candidate = m.find( config.quick_award_ctrl(), candidates, "name" )
 
           if candidate and candidate.online then
-            if skips_quick_award_confirmation( dropped_item ) then
+            if config.disable_quick_award_confirm() and ( config.disable_quick_award_confirm_bop() or dropped_item.bind ~= "BindOnPickup" ) then
               award_confirmed( candidate, dropped_item )
             else
               show_master_loot_confirmation( candidate, dropped_item, strategy_type )
