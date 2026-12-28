@@ -139,6 +139,7 @@ function M.new( popup_builder, awarded_loot, version_broadcast, event_bus, confi
       this.changelog.content.parent = this.changelog
 
       local changelog = {
+        { ver = "RavenCraft-e", text = "Fix drops not being announced for a second mob with the same name." },
         { ver = "RavenCraft-d", text = "Auto-loot takes only coins when AutoAreaLoot is set to \"money only\"." },
         { ver = "RavenCraft-d", text = "Remove quick award to self from the \"...\" button. Use \"Assign self\" instead." },
         { ver = "RavenCraft-c", text = "Shift-click \"Assign self\" to skip the popup, if you turn that on in the options." },

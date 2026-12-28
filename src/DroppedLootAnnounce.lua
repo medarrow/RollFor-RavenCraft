@@ -268,6 +268,30 @@ local function should_announce( i, item_count, announcement )
   return false
 end
 
+---@param items DroppedItem[]
+---@return table<number, number>
+local function count_by_id( items )
+  local result = {}
+
+  for _, item in ipairs( items ) do
+    result[ item.id ] = (result[ item.id ] or 0) + 1
+  end
+
+  return result
+end
+
+---@param counts table<number, number>
+---@param announced table<number, number>?
+local function has_new_items( counts, announced )
+  if not announced then return true end
+
+  for item_id, count in pairs( counts ) do
+    if count > (announced[ item_id ] or 0) then return true end
+  end
+
+  return false
+end
+
 ---@class DroppedLootAnnounce
 ---@field on_loot_opened fun()
 ---@field reset fun()
@@ -295,8 +319,10 @@ function M.new( loot_list, chat, dropped_loot, softres, winner_tracker, player_i
     end
 
     local source_guid, items, announcements = M.process_dropped_items( loot_list, softres, auto_loot, config )
-    local was_announced = announced_source_ids[ source_guid ]
-    if was_announced then return end
+    local item_counts = count_by_id( items )
+
+    -- The source is only the current target, so it can be the same for different loot (a chest, a mob of the same name).
+    if not has_new_items( item_counts, announced_source_ids[ source_guid ] ) then return end
 
     announcing = true
     local item_count = getn( items )
@@ -332,7 +358,13 @@ function M.new( loot_list, chat, dropped_loot, softres, winner_tracker, player_i
         end
       end
 
-      announced_source_ids[ source_guid ] = true
+      local announced = announced_source_ids[ source_guid ] or {}
+
+      for item_id, count in pairs( item_counts ) do
+        announced[ item_id ] = math.max( count, announced[ item_id ] or 0 )
+      end
+
+      announced_source_ids[ source_guid ] = announced
     end
 
     announcing = false

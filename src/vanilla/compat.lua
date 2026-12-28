@@ -58,6 +58,16 @@ end
 ---@param unit_type string
 ---@return string
 function M.UnitGUID( api, unit_type )
+  -- The 1.12 client has no unit ids of its own. ClassicAPI adds UnitGUID, SuperWoW returns the id from UnitExists.
+  -- The name alone can't tell two mobs of the same kind apart.
+  local guid = api.UnitGUID and api.UnitGUID( unit_type )
+  if guid then return guid end
+
+  if api.UnitExists then
+    local _, superwow_guid = api.UnitExists( unit_type )
+    if type( superwow_guid ) == "string" then return superwow_guid end
+  end
+
   return api.UnitName( unit_type )
 end
 
